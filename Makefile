@@ -1,54 +1,24 @@
 ##
 ## EPITECH PROJECT, 2021
-## <DON'T FORGET TO PUT PROJECT NAME HERE!!!!>
+## Makefile that call both makefile
 ## File description:
 ## Makefile
 ##
 
-## Variable to be modified
-rm = rm -rf
+PATH_G = corewar/
 
-TARGET = asm
+PATH_S = asm/
 
-CFLAGS = -Iinclude
-
-LDFLAGS = -L./ -lmy
-
-SRC = sources/asm_main.c	\
-
-OBJ = $(SRC:.c=.o)
-
-LIB_MAKE_PATH = lib/my/
-
-LIB = libmy.a
-
-all: $(LIB) $(TARGET)
-
-%.o: %.c
-	@$(CC) $(CFLAGS) -c -o $@ $^\
-	&& printf "[\033[1;35mcompiled\033[0m] % 29s\n" $< | tr ' ' '.'\
-	|| printf "[\033[1;31merror\033[0m] % 29s\n" $< | tr ' ' '.'
-
-$(LIB):
-	@$(MAKE) -C $(LIB_MAKE_PATH)
-
-$(TARGET): $(OBJ)
-	@$(CC) -o $@ $^ $(LDFLAGS)
-	@echo -e "\e[1;36mFinished compiling $@\e[0m"
-
-.PHONY: all fclean clean re
-
-debug: CFLAGS += -g3
-debug: clean all
+all:
+	@$(MAKE) -C $(PATH_G)
+	@$(MAKE) -C $(PATH_S)
 
 clean:
-	@$(rm) $(OBJ)
-	@echo "Removed .o files"
-	@$(MAKE) -C $(LIB_MAKE_PATH) clean
+	@$(MAKE) -C $(PATH_G) clean
+	@$(MAKE) -C $(PATH_S) clean
 
 fclean: clean
-	@$(rm) $(TARGET)
-	@echo "Removed binary file"
-	@$(MAKE) -C $(LIB_MAKE_PATH) fclean
+	@$(MAKE) -C $(PATH_G) fclean
+	@$(MAKE) -C $(PATH_S) fclean
 
 re: fclean all
