@@ -5,7 +5,7 @@
 ** minishell2
 */
 
-#ifndef HEADER_AI
-    #define HEADER_AI
+#ifndef HEADER_ASM
+    #define HEADER_ASM
 
 #endif

@@ -8,7 +8,7 @@
 ## Variable to be modified
 rm = rm -rf
 
-TARGET = generator
+TARGET = asm
 
 CFLAGS = -Iinclude
 
