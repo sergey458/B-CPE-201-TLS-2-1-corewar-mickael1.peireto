@@ -9,13 +9,45 @@
 #include <stdlib.h>
 #include <string.h>
 
+int power(int nb, int pow)
+{
+    int result = 0;
+
+    for (int cnt = 0; cnt < pow; cnt++) {
+        if (cnt == 0)
+            result = nb;
+        else {
+            result = result * nb;
+        }
+    }
+    return (result);
+}
+
+int bin_to_deci(char *str)
+{
+    int olddeci = 0;
+    int deci = 0;
+    int cnt = 0;
+
+    if (strlen(str) != 8)
+        return (-1);
+    for (int mult = 7; cnt < 8 ;cnt++, mult--) {
+        olddeci = deci;
+        if (str[cnt] == '1')
+            deci = deci + (1 * power(2, mult));
+        if (cnt == 7 && str[cnt] == '1')
+            deci++;
+    }
+    return (deci);
+}
+
 char transform_bin_to_hexa(char *str)
 {
     char *hexa = "0123456789ABCDEF";
     int index = 0;
     int cnt = 0;
 
-    if (my_strlen(str) < 4)
+    if (strlen(str) < 4)
         return (0);
     for (int mult = 8; mult > 0; mult = mult / 2, cnt++) {
         if (str[cnt] == '1') {
@@ -29,7 +61,7 @@ char *bin_to_hexa(char *str)
 {
     char *hexa = NULL;
 
-    if (my_strlen(str) != 8)
+    if (strlen(str) != 8)
         return (NULL);
     hexa = malloc(sizeof(char) * 3);
     hexa[0] = transform_bin_to_hexa(str);
@@ -38,7 +70,7 @@ char *bin_to_hexa(char *str)
     return (hexa);
 }
 
-char *hexa_to_bin(char *str)
+/*char *hexa_to_bin(char *str)
 {
     char *bin = NULL;
 
@@ -60,7 +92,7 @@ char *hexa_to_bin(char *str)
     if (str[0] == 'D' && (bin = strcopy("0000")) != NULL );
     if (str[0] == 'E' && (bin = strcopy("0000")) != NULL );
     if (str[0] == 'F' && (bin = strcopy("0000")) != NULL );
-}
+}*/
 
 int main(int argc, char **argv)
 {
@@ -68,5 +100,6 @@ int main(int argc, char **argv)
         printf("Bad number of arg");
         return (84);
     }
-    bin_to_hexa(argv[1]);
+    bin_to_deci(argv[1]);
+    //bin_to_hexa(argv[1]);
 }
