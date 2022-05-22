@@ -13,7 +13,7 @@
 #include "stdlib.h"
 //#include "asm.h"
 
-/*int check_if_file_exist(char *path)
+int check_if_file_exist(char *path)
 {
     FILE *file = fopen(path, "r");
     if (file == NULL)
@@ -58,7 +58,7 @@ char *get_whole_file(char *path)
     return (whole_file);
 }
 
-char *removed_comment(char *str)
+/*char *removed_comment(char *str)
 {
     int stop = 0;
     for (int cnt = 0; stop == 0 && str[cnt] != '\0'; cnt++) {

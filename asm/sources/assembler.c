@@ -119,10 +119,14 @@ int main(int argc, char **argv)
     char *program = NULL;
     int *execution = NULL;
 
+    if (main_eh(argc, argv) == 84)
+        return 84;
+    printf("TESTDEPUTE\n");
     program = file_to_str(argv[1]);;
     execution = assembler(program);
     create_file(execution, argv[1]);
     free(program);
     free(execution);
+    printf("TESTDEPUTE\n");
     return 0;
 }

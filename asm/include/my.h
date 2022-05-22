@@ -25,4 +25,5 @@ int add_00_0(int *execution, int j);
 int bin_to_deci(char *str);
 char *parameter_type(char *command, char *program, int i, char *descriptor);
 int parameter_type_deci(int *execution, int j, char *descriptor);
+int main_eh(int ac, char **av);
 #endif/* MY_H_ */

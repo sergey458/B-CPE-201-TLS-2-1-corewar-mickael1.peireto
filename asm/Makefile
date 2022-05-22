@@ -28,6 +28,7 @@ SRC	=	sources/file_to_str.c		\
 		sources/direct100.c 		\
 		sources/transform.c  		\
 		sources/parameter_type.c  	\
+		sources/error_handle.c  	\
 
 OBJ = $(SRC:.c=.o)
 
