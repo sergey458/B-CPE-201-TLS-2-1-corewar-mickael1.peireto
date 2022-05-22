@@ -22,6 +22,72 @@ static int find_number(char *p, int i, int *execution, int j)
     return j;
 }
 
+char *determine_command(char *program, int i, char *command2)
+{
+    int k2 = 0;
+
+    while (program[i] != ' ' && program[i] != '\0')
+        command2[k2++] = program[i++];
+    command2[k2] = '\0';
+    return command2;
+}
+
+int put_indexes(int *execution, int j)
+{
+    for (int i = 0; i < 2; i++)
+        execution[j++] = 126;
+    return j;
+}
+
+int find_link_after(char *program, int i, int *execution, int j)
+{
+    char *command = malloc(sizeof(char) * 6);
+    char *command2 = malloc(sizeof(char) * 6);
+    int lock = 0;
+    int k = 0;
+    int where = 0;
+
+    i = i + 2;
+    while (program[i] != '\n' && program[i] != ' ')
+        command[k++] = program[i++];
+    command[k] = '\0';
+    while (program[i] != '\0') {
+        if (program[i] == '\n') {
+            command2 = determine_command(program, i + 1, command2);
+            if (my_strcmp(command, command2) == 0)
+                j = put_indexes(execution, j);
+        }
+        i++;
+    }
+    free(command);
+    free(command2);
+    return j;
+}
+
+int find_link_before(char *program, int i, int *execution, int j)
+{
+    char *command = malloc(sizeof(char) * 6);
+    int k = 0;
+    char *command2 = malloc(sizeof(char) * 6);
+
+    i = i + 2;
+    while (program[i] != '\n' && program[i] != ' ')
+        command[k++] = program[i++];
+    command[k] = '\0';
+    while (i > 128) {
+        if (program[i - 1] == '\n')
+            command2 = determine_command(program, i, command2);
+        if (my_strcmp(command, command2) == 0)
+            i = 2;
+        i--;
+    }
+    if (i == 1)
+        j = put_indexes(execution, j);
+    free(command);
+    free(command2);
+    return j;
+}
+
 static int find_parameter(char *p, int i, int *execution, int j)
 {
     char *parameter = malloc(sizeof(char) * 8);
@@ -43,6 +109,10 @@ static int find_parameter(char *p, int i, int *execution, int j)
                     j = add_00_0(execution, j);
                     j = find_number(p, i, execution, j);
                 }
+            }
+            else {
+                j = find_link_after(p, i, execution, j);
+                j = find_link_before(p, i, execution, j);
             }
         }
     }
@@ -121,12 +191,29 @@ int main(int argc, char **argv)
 
     if (main_eh(argc, argv) == 84)
         return 84;
-    printf("TESTDEPUTE\n");
-    program = file_to_str(argv[1]);;
+    program = file_to_str(argv[1]);
     execution = assembler(program);
+    for (int i = 0; i < my_strlen(program) + 1; i++) {
+        if (execution[i] == 126 && execution[i + 1] == 126) {
+            for (int j = i; j < my_strlen(program) + 1; j++) {
+                if (execution[j] == 127) {
+                    execution[i] = 0;
+                    execution[i + 1] = j - i + 3;
+                }
+            }
+            for (int j = i; j > 0; j--) {
+                if (execution[j] == 127) {
+                    execution[i] = 255;
+                    execution[i + 1] = 255 - (i - j - 2);
+                }
+            }
+        }
+    }
+    for (int i = 0; i < my_strlen(program) + 1; i++)
+        if (execution[i] == 127)
+            execution[i] = 1;
     create_file(execution, argv[1]);
     free(program);
     free(execution);
-    printf("TESTDEPUTE\n");
     return 0;
 }

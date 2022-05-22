@@ -48,7 +48,7 @@ static int mnemonic2(char *command, int *execution, int j)
 int mnemonic(char *command, int *execution, int j)
 {
     if (my_strcmp(command, "live") == 0) {
-        execution[j++] = 1;
+        execution[j++] = 127;
     }
     if (my_strcmp(command, "ld ") == 0) {
         execution[j++] = 2;

@@ -4,7 +4,7 @@
 ** File description:
 ** Transform binary into hexa and vice-versa
 */
-
+#include "my.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,7 +29,7 @@ int bin_to_deci(char *str)
     int deci = 0;
     int cnt = 0;
 
-    if (strlen(str) != 8)
+    if (my_strlen(str) != 8)
         return (-1);
     for (int mult = 7; cnt < 8 ;cnt++, mult--) {
         olddeci = deci;
@@ -47,7 +47,7 @@ char transform_bin_to_hexa(char *str)
     int index = 0;
     int cnt = 0;
 
-    if (strlen(str) < 4)
+    if (my_strlen(str) < 4)
         return (0);
     for (int mult = 8; mult > 0; mult = mult / 2, cnt++) {
         if (str[cnt] == '1') {
@@ -61,7 +61,7 @@ char *bin_to_hexa(char *str)
 {
     char *hexa = NULL;
 
-    if (strlen(str) != 8)
+    if (my_strlen(str) != 8)
         return (NULL);
     hexa = malloc(sizeof(char) * 3);
     hexa[0] = transform_bin_to_hexa(str);

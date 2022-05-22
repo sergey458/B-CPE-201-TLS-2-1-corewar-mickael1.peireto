@@ -34,7 +34,7 @@ void create_file(int *content, char *path)
     char *new_path = NULL;
 
     new_path = make_new_path(path);
-    printf("create_file.c -->create_file:%s\n", new_path);
+    //printf("create_file.c -->create_file:%s\n", new_path);
     fichier = fopen(new_path, "w");
     fd = open(new_path, O_WRONLY);
     fd2 = open(path, O_RDONLY);
