@@ -13,7 +13,7 @@
 #include "stdlib.h"
 //#include "asm.h"
 
-int check_if_file_exist(char *path)
+/*int check_if_file_exist(char *path)
 {
     FILE *file = fopen(path, "r");
     if (file == NULL)
@@ -134,9 +134,9 @@ int main_asm(int ac, char **av)
     if (handle_error_asm(av[1]) == 84)
         return (84);
     return (transform_to_cor(av[1]));
-}
+}*/
 
 int main(int ac, char **av)
 {
-    return (main_asm(ac, av));
+    return (0);
 }

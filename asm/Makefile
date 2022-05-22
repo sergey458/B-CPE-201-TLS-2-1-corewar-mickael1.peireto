@@ -1,11 +1,10 @@
 ##
 ## EPITECH PROJECT, 2021
-## Generator
+## Corewar
 ## File description:
-## Makefile
+## Makefile for the corewar
 ##
 
-## Variable to be modified
 rm = rm -rf
 
 TARGET = asm
@@ -14,7 +13,21 @@ CFLAGS = -Iinclude
 
 LDFLAGS = -L./ -lmy
 
-SRC = sources/asm_main.c	\
+SRC	=	sources/file_to_str.c		\
+		sources/assembler.c			\
+		sources/create_file.c 		\
+		sources/char_to_ascii.c 	\
+		sources/my_strcmp.c			\
+		sources/my_strlen.c			\
+		sources/mnemonic.c 			\
+		sources/my_atoi.c 			\
+		sources/my_revstr.c 		\
+		sources/char_to_ascii2.c 	\
+		sources/char_to_ascii3.c 	\
+		sources/my_isnum.c 			\
+		sources/direct100.c 		\
+		sources/transform.c  		\
+		sources/parameter_type.c  	\
 
 OBJ = $(SRC:.c=.o)
 
